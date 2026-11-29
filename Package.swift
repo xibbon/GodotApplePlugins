@@ -138,6 +138,21 @@ let coreMotionDocResources = [
     "CMPedometerData",
 ].map(docResource)
 
+let coreHapticsDocResources = [
+    "CHHapticAdvancedPatternPlayer",
+    "CHHapticDeviceCapability",
+    "CHHapticDynamicParameter",
+    "CHHapticEngine",
+    "CHHapticError",
+    "CHHapticEvent",
+    "CHHapticEventParameter",
+    "CHHapticParameterAttributes",
+    "CHHapticParameterCurve",
+    "CHHapticParameterCurveControlPoint",
+    "CHHapticPattern",
+    "CHHapticPatternPlayer",
+].map(docResource)
+
 func pluginTarget(name: String, path: String, exclude: [String] = [], resources: [Resource] = []) -> Target {
     .target(
         name: name,
@@ -198,6 +213,11 @@ let package = Package(
             type: .dynamic,
             targets: ["GodotApplePluginsCoreMotion"]
         ),
+        .library(
+            name: "GodotApplePluginsCoreHaptics",
+            type: .dynamic,
+            targets: ["GodotApplePluginsCoreHaptics"]
+        ),
         .executable(
             name: "GodotApplePluginsStubGenerator",
             targets: ["GodotApplePluginsStubGenerator"]
@@ -220,6 +240,7 @@ let package = Package(
                 "GodotApplePluginsAuthenticationServices",
                 "GodotApplePluginsARKit",
                 "GodotApplePluginsCoreMotion",
+                "GodotApplePluginsCoreHaptics",
             ],
             path: "Sources/GodotApplePlugins",
             swiftSettings: swiftSettings,
@@ -268,6 +289,12 @@ let package = Package(
             path: "Sources/GodotCoreMotion",
             exclude: ["CoreMotionGuide.md"],
             resources: coreMotionDocResources
+        ),
+        pluginTarget(
+            name: "GodotApplePluginsCoreHaptics",
+            path: "Sources/GodotCoreHaptics",
+            exclude: ["CoreHapticsGuide.md"],
+            resources: coreHapticsDocResources
         ),
         .executableTarget(
             name: "GodotApplePluginsStubGenerator"

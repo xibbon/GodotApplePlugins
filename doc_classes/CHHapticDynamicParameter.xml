@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticDynamicParameter" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A time-stamped parameter change that dynamically modulates active and future events in a pattern.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticDynamicParameter[/code]. Dynamic parameters can be embedded in a [CHHapticPattern] or sent live to a playing [CHHapticPatternPlayer] via [method CHHapticPatternPlayer.send_parameters].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticdynamicparameter]CHHapticDynamicParameter reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticDynamicParameter" />
+			<param index="0" name="parameterId" type="int" />
+			<param index="1" name="value" type="float" />
+			<param index="2" name="relativeTime" type="float" default="0.0" />
+			<description>
+				Creates a new [CHHapticDynamicParameter] targeting [param parameterId] (see [enum ParameterID]) with [param value] at [param relativeTime] seconds. Returns [code]null[/code] if [param parameterId] is out of range.
+			</description>
+		</method>
+		<method name="parameter_id_string" qualifiers="static">
+			<return type="String" />
+			<param index="0" name="parameterId" type="int" />
+			<description>
+				Returns the Apple AHAP string key corresponding to [param parameterId] (see [enum ParameterID], for example [code]"HapticIntensityControl"[/code]), or an empty string if out of range.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="parameter_id" type="int" setter="set_parameter_id" getter="get_parameter_id" default="0">
+			The dynamic parameter identifier (see [enum ParameterID]).
+		</member>
+		<member name="relative_time" type="float" setter="set_relative_time" getter="get_relative_time" default="0.0">
+			The time in seconds at which the parameter change is applied relative to the pattern or command start time.
+		</member>
+		<member name="value" type="float" setter="set_value" getter="get_value" default="0.0">
+			The modulation value to apply.
+		</member>
+	</members>
+	<constants>
+		<constant name="HAPTIC_INTENSITY_CONTROL" value="0" enum="ParameterID">
+			Scales the intensity of active and future haptic events. Range: [code]0.0[/code] to [code]1.0[/code]. Default: [code]1.0[/code].
+		</constant>
+		<constant name="HAPTIC_SHARPNESS_CONTROL" value="1" enum="ParameterID">
+			Offsets the sharpness of active and future haptic events. Range: [code]-1.0[/code] to [code]1.0[/code]. Default: [code]0.0[/code].
+		</constant>
+		<constant name="HAPTIC_ATTACK_TIME_CONTROL" value="2" enum="ParameterID">
+			Adjusts the envelope attack time of active and future haptic events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="HAPTIC_DECAY_TIME_CONTROL" value="3" enum="ParameterID">
+			Adjusts the envelope decay time of active and future haptic events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="HAPTIC_RELEASE_TIME_CONTROL" value="4" enum="ParameterID">
+			Adjusts the envelope release time of active and future continuous haptic events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_VOLUME_CONTROL" value="5" enum="ParameterID">
+			Scales the volume of active and future audio events. Range: [code]0.0[/code] to [code]1.0[/code]. Default: [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_PAN_CONTROL" value="6" enum="ParameterID">
+			Offsets the stereo pan of active and future audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_BRIGHTNESS_CONTROL" value="7" enum="ParameterID">
+			Adjusts the high-frequency filtering of active and future audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_PITCH_CONTROL" value="8" enum="ParameterID">
+			Adjusts the pitch transposition of active and future audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_ATTACK_TIME_CONTROL" value="9" enum="ParameterID">
+			Adjusts the envelope attack time of active and future audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_DECAY_TIME_CONTROL" value="10" enum="ParameterID">
+			Adjusts the envelope decay time of active and future audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_RELEASE_TIME_CONTROL" value="11" enum="ParameterID">
+			Adjusts the envelope release time of active and future continuous audio events. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+	</constants>
+</class>

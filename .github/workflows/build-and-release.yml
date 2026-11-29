@@ -54,7 +54,8 @@ jobs:
             Generated/GodotApplePluginsStoreKitStub \
             Generated/GodotApplePluginsAuthenticationServicesStub \
             Generated/GodotApplePluginsARKitStub \
-            Generated/GodotApplePluginsCoreMotionStub
+            Generated/GodotApplePluginsCoreMotionStub \
+            Generated/GodotApplePluginsCoreHapticsStub
 
           make split-generate-stubs
 
@@ -65,7 +66,8 @@ jobs:
             Generated/GodotApplePluginsStoreKitStub \
             Generated/GodotApplePluginsAuthenticationServicesStub \
             Generated/GodotApplePluginsARKitStub \
-            Generated/GodotApplePluginsCoreMotionStub
+            Generated/GodotApplePluginsCoreMotionStub \
+            Generated/GodotApplePluginsCoreHapticsStub
 
       - name: Upload split stub sources
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
@@ -378,6 +380,7 @@ jobs:
             addons/GodotApplePluginsAuthenticationServices/bin \
             addons/GodotApplePluginsARKit/bin \
             addons/GodotApplePluginsCoreMotion/bin \
+            addons/GodotApplePluginsCoreHaptics/bin \
             addons/GodotApplePluginsRuntime/bin; do
             case "$addon" in
               addons/GodotApplePluginsRuntime/bin)
@@ -445,6 +448,9 @@ jobs:
               godot_apple_plugins_core_motion_stub.*)
                 addon="GodotApplePluginsCoreMotion"
                 ;;
+              godot_apple_plugins_core_haptics_stub.*)
+                addon="GodotApplePluginsCoreHaptics"
+                ;;
               *)
                 echo "Unknown split stub: $file" >&2
                 return 1
@@ -467,7 +473,8 @@ jobs:
             GodotApplePluginsStoreKit:godot_apple_plugins_storekit_stub \
             GodotApplePluginsAuthenticationServices:godot_apple_plugins_authentication_services_stub \
             GodotApplePluginsARKit:godot_apple_plugins_arkit_stub \
-            GodotApplePluginsCoreMotion:godot_apple_plugins_core_motion_stub; do
+            GodotApplePluginsCoreMotion:godot_apple_plugins_core_motion_stub \
+            GodotApplePluginsCoreHaptics:godot_apple_plugins_core_haptics_stub; do
             addon="${addon_prefix%%:*}"
             prefix="${addon_prefix#*:}"
             for stub in \
@@ -507,6 +514,7 @@ jobs:
             addons/GodotApplePluginsAuthenticationServices \
             addons/GodotApplePluginsARKit \
             addons/GodotApplePluginsCoreMotion \
+            addons/GodotApplePluginsCoreHaptics \
             addons/GodotApplePluginsRuntime \
             -path '*/bin/*.framework' -type d -print | sort > "$RUNNER_TEMP/macos-frameworks.txt"
           if [ ! -s "$RUNNER_TEMP/macos-frameworks.txt" ]; then
@@ -536,6 +544,7 @@ jobs:
             GodotApplePluginsAuthenticationServices \
             GodotApplePluginsARKit \
             GodotApplePluginsCoreMotion \
+            GodotApplePluginsCoreHaptics \
             GodotApplePluginsRuntime; do
             test -d "addons/$addon"
             ditto "addons/$addon" "dist/addons/$addon"

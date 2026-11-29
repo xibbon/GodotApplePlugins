@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticParameterCurve" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Interpolates a haptic or audio dynamic parameter across a sequence of control points over time.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticParameterCurve[/code]. Use parameter curves in [method CHHapticPattern.create_with_curves] or schedule them dynamically with [method CHHapticPatternPlayer.schedule_parameter_curve].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticparametercurve]CHHapticParameterCurve reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticParameterCurve" />
+			<param index="0" name="parameterId" type="int" />
+			<param index="1" name="controlPoints" type="Array" />
+			<param index="2" name="relativeTime" type="float" default="0.0" />
+			<description>
+				Creates a parameter curve targeting [param parameterId] (see [enum CHHapticDynamicParameter.ParameterID]) with an array of [CHHapticParameterCurveControlPoint] instances starting at [param relativeTime] seconds. Returns [code]null[/code] if [param parameterId] is out of range or any element of [param controlPoints] is not a [CHHapticParameterCurveControlPoint].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="control_points" type="Array" setter="set_control_points" getter="get_control_points" default="[]">
+			Array of [CHHapticParameterCurveControlPoint] instances defining the curve.
+		</member>
+		<member name="parameter_id" type="int" setter="set_parameter_id" getter="get_parameter_id" default="0">
+			The dynamic parameter modulated by this curve (see [enum CHHapticDynamicParameter.ParameterID]).
+		</member>
+		<member name="relative_time" type="float" setter="set_relative_time" getter="get_relative_time" default="0.0">
+			The start time of the curve relative to the pattern's start time, in seconds.
+		</member>
+	</members>
+</class>

@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticPatternPlayer" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Plays, stops, cancels, and dynamically modulates a haptic pattern.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticPatternPlayer[/code] protocol. Create an instance using [method CHHapticEngine.create_player]. For pause, resume, seek, looping, playback rate, or completion notifications, use [CHHapticAdvancedPatternPlayer] instead.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticpatternplayer]CHHapticPatternPlayer reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="cancel">
+			<return type="bool" />
+			<description>
+				Removes all pending commands and stops playback as soon as possible. Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="schedule_parameter_curve">
+			<return type="bool" />
+			<param index="0" name="parameterCurve" type="CHHapticParameterCurve" />
+			<param index="1" name="atTime" type="float" default="0.0" />
+			<description>
+				Schedules [param parameterCurve] to begin at [param atTime] (or [code]0.0[/code] / [method CHHapticEngine.time_immediate] for immediate execution). Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="send_parameters">
+			<return type="bool" />
+			<param index="0" name="parameters" type="Array" />
+			<param index="1" name="atTime" type="float" default="0.0" />
+			<description>
+				Sends an array of [CHHapticDynamicParameter] objects to modulate active and future events starting at [param atTime] (or [code]0.0[/code] for immediate modulation). Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="start_at_time">
+			<return type="bool" />
+			<param index="0" name="time" type="float" default="0.0" />
+			<description>
+				Starts playing the pattern at [param time] in the engine's timeline, or [code]0.0[/code] ([method CHHapticEngine.time_immediate]) to start immediately. Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="stop_at_time">
+			<return type="bool" />
+			<param index="0" name="time" type="float" default="0.0" />
+			<description>
+				Stops playing the pattern at [param time] in the engine's timeline, or [code]0.0[/code] to stop immediately. Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="is_muted" type="bool" setter="set_is_muted" getter="get_is_muted">
+			When [code]true[/code], silences both haptic and audio output from this player.
+		</member>
+		<member name="last_error" type="CHHapticError" setter="" getter="get_last_error">
+			The most recent error produced by a playback method, or [code]null[/code] if the last call succeeded.
+		</member>
+	</members>
+</class>

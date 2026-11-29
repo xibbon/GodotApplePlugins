@@ -8,7 +8,7 @@ DERIVED_DATA ?= $(CURDIR)/.xcodebuild
 WORKSPACE ?= .swiftpm/xcode/package.xcworkspace
 SCHEME ?= GodotApplePlugins
 FRAMEWORK_NAMES ?= GodotApplePlugins
-SPLIT_FRAMEWORK_NAMES ?= GodotApplePluginsAVFoundation GodotApplePluginsFoundation GodotApplePluginsGameCenter GodotApplePluginsStoreKit GodotApplePluginsAuthenticationServices GodotApplePluginsARKit GodotApplePluginsCoreMotion
+SPLIT_FRAMEWORK_NAMES ?= GodotApplePluginsAVFoundation GodotApplePluginsFoundation GodotApplePluginsGameCenter GodotApplePluginsStoreKit GodotApplePluginsAuthenticationServices GodotApplePluginsARKit GodotApplePluginsCoreMotion GodotApplePluginsCoreHaptics
 SPLIT_RUNTIME_FRAMEWORK ?= SwiftGodotRuntime
 SPLIT_RUNTIME_RPATH ?= @loader_path/../../../../../GodotApplePluginsRuntime/bin
 SPLIT_RUNTIME_FRAMEWORK_RPATH ?= @loader_path/../../../GodotApplePluginsRuntime/bin
@@ -221,6 +221,11 @@ split-generate-stubs:
 				library_name="godot_apple_plugins_core_motion_stub"; \
 				files="CMAccelerometerData CMDeviceMotion CMMotionManager CMPedometer CMAltimeter CMMotionActivity CMHeadphoneMotionManager"; \
 				;; \
+			GodotApplePluginsCoreHaptics) \
+				entry_symbol="godot_apple_plugins_core_haptics_start"; \
+				library_name="godot_apple_plugins_core_haptics_stub"; \
+				files="CHHapticError CHHapticParameterAttributes CHHapticDeviceCapability CHHapticEventParameter CHHapticDynamicParameter CHHapticParameterCurveControlPoint CHHapticParameterCurve CHHapticEvent CHHapticPattern CHHapticPatternPlayer CHHapticAdvancedPatternPlayer CHHapticEngine"; \
+				;; \
 			*) \
 				echo "Unknown split framework $$framework" >&2; \
 				exit 1; \
@@ -366,7 +371,7 @@ split-validate-built:
 	@set -e; \
 	project_dir=$$(mktemp -d "$${TMPDIR:-/tmp}/godot-split-validate.XXXXXX"); \
 	trap 'rm -rf "$$project_dir"' EXIT INT TERM; \
-	rsync -a --delete --exclude addons test-apple-godot-api/ "$$project_dir"/; \
+	rsync -a --delete --exclude addons tests/split_validation/ "$$project_dir"/; \
 	mkdir -p "$$project_dir/addons"; \
 	rsync -a --delete "$(CURDIR)/addons/GodotApplePluginsRuntime/" "$$project_dir/addons/GodotApplePluginsRuntime/"; \
 	for addon in $(SPLIT_SELECTED_FRAMEWORK_NAMES); do \
@@ -384,6 +389,7 @@ split-validate-matrix: split-package
 	$(MAKE) split-validate-built SPLIT_SELECTED_FRAMEWORK_NAMES="GodotApplePluginsAuthenticationServices"
 	$(MAKE) split-validate-built SPLIT_SELECTED_FRAMEWORK_NAMES="GodotApplePluginsARKit"
 	$(MAKE) split-validate-built SPLIT_SELECTED_FRAMEWORK_NAMES="GodotApplePluginsCoreMotion"
+	$(MAKE) split-validate-built SPLIT_SELECTED_FRAMEWORK_NAMES="GodotApplePluginsCoreHaptics"
 	$(MAKE) split-validate-built SPLIT_SELECTED_FRAMEWORK_NAMES="$(SPLIT_FRAMEWORK_NAMES)"
 
 split-smoke: split-validate
@@ -414,6 +420,9 @@ dist:
 				;; \
 			GodotApplePluginsCoreMotion) \
 				registration_source="Sources/GodotCoreMotion/GodotCoreMotion.swift"; \
+				;; \
+			GodotApplePluginsCoreHaptics) \
+				registration_source="Sources/GodotCoreHaptics/GodotCoreHaptics.swift"; \
 				;; \
 			*) \
 				registration_source=""; \

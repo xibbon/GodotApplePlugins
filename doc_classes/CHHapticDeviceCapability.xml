@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticDeviceCapability" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Describes the haptic and audio playback capabilities of the current device.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticDeviceCapability[/code] protocol. Obtain an instance via [method CHHapticEngine.capabilities_for_hardware] to check [member supports_haptics] and [member supports_audio], or to query hardware-specific parameter ranges.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticdevicecapability]CHHapticDeviceCapability reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="attributes_for_dynamic_parameter">
+			<return type="CHHapticParameterAttributes" />
+			<param index="0" name="parameterId" type="int" />
+			<description>
+				Returns the [CHHapticParameterAttributes] (min, max, and default values) for the specified [enum CHHapticDynamicParameter.ParameterID], or [code]null[/code] if unavailable or out of range. On failure, [member last_error] is populated.
+			</description>
+		</method>
+		<method name="attributes_for_event_parameter">
+			<return type="CHHapticParameterAttributes" />
+			<param index="0" name="parameterId" type="int" />
+			<param index="1" name="eventType" type="int" />
+			<description>
+				Returns the [CHHapticParameterAttributes] (min, max, and default values) for the specified [enum CHHapticEventParameter.ParameterID] as applied to [param eventType] ([enum CHHapticEvent.EventType]), or [code]null[/code] if unavailable or out of range. On failure, [member last_error] is populated.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="last_error" type="CHHapticError" setter="" getter="get_last_error">
+			The most recent error produced by querying parameter attributes, or [code]null[/code] if the last call succeeded.
+		</member>
+		<member name="supports_audio" type="bool" setter="" getter="get_supports_audio">
+			[code]true[/code] if the hardware supports CoreHaptics audio event playback.
+		</member>
+		<member name="supports_haptics" type="bool" setter="" getter="get_supports_haptics">
+			[code]true[/code] if the hardware supports CoreHaptics haptic event playback.
+		</member>
+	</members>
+</class>

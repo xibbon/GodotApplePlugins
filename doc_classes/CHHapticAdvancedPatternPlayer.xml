@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticAdvancedPatternPlayer" inherits="CHHapticPatternPlayer" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		An advanced haptic pattern player supporting pause, resume, seeking, looping, playback rate scaling, and completion notifications.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticAdvancedPatternPlayer[/code] protocol. Create an instance via [method CHHapticEngine.create_advanced_player]. Connect to [signal finished] to be notified on the main thread when playback completes.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticadvancedpatternplayer]CHHapticAdvancedPatternPlayer reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="pause_at_time">
+			<return type="bool" />
+			<param index="0" name="time" type="float" default="0.0" />
+			<description>
+				Pauses pattern playback at [param time] (or [code]0.0[/code] to pause immediately). Returns [code]false[/code] and sets [member CHHapticPatternPlayer.last_error] on failure.
+			</description>
+		</method>
+		<method name="resume_at_time">
+			<return type="bool" />
+			<param index="0" name="time" type="float" default="0.0" />
+			<description>
+				Resumes a previously paused player at [param time] (or [code]0.0[/code] to resume immediately). Returns [code]false[/code] and sets [member CHHapticPatternPlayer.last_error] on failure.
+			</description>
+		</method>
+		<method name="seek_to_offset">
+			<return type="bool" />
+			<param index="0" name="offsetTime" type="float" />
+			<description>
+				Moves the playback cursor of an active player to [param offsetTime] seconds from the start of the pattern. Returns [code]false[/code] and sets [member CHHapticPatternPlayer.last_error] on failure.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="loop_enabled" type="bool" setter="set_loop_enabled" getter="get_loop_enabled">
+			When [code]true[/code], playback loops back to the start of the pattern upon reaching [member loop_end].
+		</member>
+		<member name="loop_end" type="float" setter="set_loop_end" getter="get_loop_end">
+			The time in seconds at which playback loops when [member loop_enabled] is [code]true[/code]. A value of [code]0.0[/code] loops at the end of the pattern.
+		</member>
+		<member name="playback_rate" type="float" setter="set_playback_rate" getter="get_playback_rate">
+			Playback speed multiplier (values greater than [code]0.0[/code] scale event timings and durations without altering audio pitch).
+		</member>
+	</members>
+	<signals>
+		<signal name="finished">
+			<param index="0" name="error" type="CHHapticError" />
+			<description>
+				Emitted on the main thread when the player finishes playing. [param error] is [code]null[/code] on normal completion or a [CHHapticError] if playback ended due to an error.
+			</description>
+		</signal>
+	</signals>
+</class>

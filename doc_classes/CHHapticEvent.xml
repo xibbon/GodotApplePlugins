@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticEvent" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Describes a single transient or continuous haptic or audio event within a pattern.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticEvent[/code]. Combine one or more [CHHapticEvent] instances into a [CHHapticPattern] using [method CHHapticPattern.create] or [method CHHapticPattern.create_with_curves].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticevent]CHHapticEvent reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticEvent" />
+			<param index="0" name="eventType" type="int" />
+			<param index="1" name="parameters" type="Array" />
+			<param index="2" name="relativeTime" type="float" />
+			<param index="3" name="duration" type="float" default="0.0" />
+			<description>
+				Creates a new [CHHapticEvent] of [param eventType] (see [enum EventType]) with an array of [CHHapticEventParameter] objects, starting at [param relativeTime] seconds with an optional [param duration] in seconds. Returns [code]null[/code] if [param eventType] is out of range or any element of [param parameters] is not a [CHHapticEventParameter].
+			</description>
+		</method>
+		<method name="create_audio_custom" qualifiers="static">
+			<return type="CHHapticEvent" />
+			<param index="0" name="resourceId" type="int" />
+			<param index="1" name="parameters" type="Array" />
+			<param index="2" name="relativeTime" type="float" />
+			<param index="3" name="duration" type="float" default="0.0" />
+			<description>
+				Creates an [constant AUDIO_CUSTOM] event referencing a positive resource ID returned by [method CHHapticEngine.register_audio_resource] or [method CHHapticEngine.register_audio_resource_from_data]. Returns [code]null[/code] if [param resourceId] is not positive or any element of [param parameters] is not a [CHHapticEventParameter].
+			</description>
+		</method>
+		<method name="event_type_string" qualifiers="static">
+			<return type="String" />
+			<param index="0" name="eventType" type="int" />
+			<description>
+				Returns the Apple AHAP string key corresponding to [param eventType] (see [enum EventType], for example [code]"HapticTransient"[/code]), or an empty string if out of range.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="audio_resource_id" type="int" setter="set_audio_resource_id" getter="get_audio_resource_id" default="0">
+			The registered audio resource ID for [constant AUDIO_CUSTOM] events, or [code]0[/code] for other event types.
+		</member>
+		<member name="duration" type="float" setter="set_duration" getter="get_duration" default="0.0">
+			The duration of the event in seconds.
+		</member>
+		<member name="event_parameters" type="Array" setter="set_event_parameters" getter="get_event_parameters" default="[]">
+			Array of [CHHapticEventParameter] objects modifying this event.
+		</member>
+		<member name="relative_time" type="float" setter="set_relative_time" getter="get_relative_time" default="0.0">
+			The start time of the event relative to the start of its containing [CHHapticPattern], in seconds.
+		</member>
+		<member name="type" type="int" setter="set_type" getter="get_type" default="0">
+			The haptic or audio event type (see [enum EventType]).
+		</member>
+	</members>
+	<constants>
+		<constant name="HAPTIC_TRANSIENT" value="0" enum="EventType">
+			A brief, fixed-length haptic tap or impulse.
+		</constant>
+		<constant name="HAPTIC_CONTINUOUS" value="1" enum="EventType">
+			A sustained haptic sensation of arbitrary duration with an optional envelope.
+		</constant>
+		<constant name="AUDIO_CONTINUOUS" value="2" enum="EventType">
+			A synthesized continuous audio signal.
+		</constant>
+		<constant name="AUDIO_CUSTOM" value="3" enum="EventType">
+			A custom audio waveform registered on the [CHHapticEngine].
+		</constant>
+	</constants>
+</class>

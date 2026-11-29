@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticParameterCurveControlPoint" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A single time and value control point within a haptic parameter curve.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticParameterCurve.ControlPoint[/code] ([code skip-lint]CHHapticParameterCurveControlPoint[/code]). Pass an array of control points to [method CHHapticParameterCurve.create].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticparametercurve/controlpoint]CHHapticParameterCurve.ControlPoint reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticParameterCurveControlPoint" />
+			<param index="0" name="relativeTime" type="float" />
+			<param index="1" name="value" type="float" />
+			<description>
+				Creates a control point reaching [param value] at [param relativeTime] seconds after the curve's start time.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="relative_time" type="float" setter="set_relative_time" getter="get_relative_time" default="0.0">
+			The elapsed time in seconds since the start of the [CHHapticParameterCurve] when [member value] is reached.
+		</member>
+		<member name="value" type="float" setter="set_value" getter="get_value" default="0.0">
+			The target parameter value at [member relative_time].
+		</member>
+	</members>
+</class>

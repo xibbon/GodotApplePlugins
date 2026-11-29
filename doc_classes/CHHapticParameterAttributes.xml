@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticParameterAttributes" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Minimum, maximum, and default values for a haptic event or dynamic parameter.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticParameterAttributes[/code] protocol. Returned by [method CHHapticDeviceCapability.attributes_for_event_parameter] and [method CHHapticDeviceCapability.attributes_for_dynamic_parameter].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticparameterattributes]CHHapticParameterAttributes reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<members>
+		<member name="default_value" type="float" setter="set_default_value" getter="get_default_value" default="0.0">
+			The default value for the queried parameter.
+		</member>
+		<member name="max_value" type="float" setter="set_max_value" getter="get_max_value" default="0.0">
+			The maximum supported value for the queried parameter.
+		</member>
+		<member name="min_value" type="float" setter="set_min_value" getter="get_min_value" default="0.0">
+			The minimum supported value for the queried parameter.
+		</member>
+	</members>
+</class>

@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticEngine" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Manages the connection to Apple's haptic server, plays haptic patterns, and creates pattern players.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticEngine[/code]. Check [method capabilities_for_hardware] before creating an engine, connect to [signal stopped] and [signal reset] to handle app lifecycle and server resets, and call [method start] or [method start_async] before playing patterns.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticengine]CHHapticEngine reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="capabilities_for_hardware" qualifiers="static">
+			<return type="CHHapticDeviceCapability" />
+			<description>
+				Returns a [CHHapticDeviceCapability] describing whether the current device supports haptic and audio event playback and its parameter limits.
+			</description>
+		</method>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticEngine" />
+			<description>
+				Creates and returns a new [CHHapticEngine] for the device's internal haptic hardware, or [code]null[/code] if creation fails (for example, on unsupported hardware).
+			</description>
+		</method>
+		<method name="create_advanced_player">
+			<return type="CHHapticAdvancedPatternPlayer" />
+			<param index="0" name="pattern" type="CHHapticPattern" />
+			<description>
+				Creates a [CHHapticAdvancedPatternPlayer] for [param pattern], or [code]null[/code] on failure (populating [member last_error]).
+			</description>
+		</method>
+		<method name="create_player">
+			<return type="CHHapticPatternPlayer" />
+			<param index="0" name="pattern" type="CHHapticPattern" />
+			<description>
+				Creates a [CHHapticPatternPlayer] for [param pattern], or [code]null[/code] on failure (populating [member last_error]).
+			</description>
+		</method>
+		<method name="create_with_shared_audio_session" qualifiers="static">
+			<return type="CHHapticEngine" />
+			<description>
+				Creates a [CHHapticEngine] associated with the app's shared [code skip-lint]AVAudioSession[/code] on iOS/visionOS (falling back to the default initializer on macOS). Returns [code]null[/code] on failure.
+			</description>
+		</method>
+		<method name="notify_when_players_finished">
+			<return type="void" />
+			<param index="0" name="action" type="int" default="2" />
+			<param index="1" name="callback" type="Callable" default="Callable()" />
+			<description>
+				Notifies [param callback] on the main thread with a [CHHapticError] (or [code]null[/code]) once all active pattern players have finished, and instructs the engine to perform [param action] (see [enum FinishedAction]: [constant STOP_ENGINE] or [constant LEAVE_ENGINE_RUNNING]).
+			</description>
+		</method>
+		<method name="play_pattern_from_data">
+			<return type="bool" />
+			<param index="0" name="data" type="PackedByteArray" />
+			<description>
+				One-shot helper that plays an AHAP pattern from raw UTF-8 JSON bytes (for example, loaded via [code skip-lint]FileAccess.get_file_as_bytes()[/code]). Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="play_pattern_from_url">
+			<return type="bool" />
+			<param index="0" name="pathOrUrl" type="String" />
+			<description>
+				One-shot helper that plays an AHAP pattern from a local filesystem path or [code]file://[/code] URL. Godot virtual paths ([code]res://[/code], [code]user://[/code]) are not resolved automatically; pass [code skip-lint]ProjectSettings.globalize_path()[/code] for [code]user://[/code] files, or use [method play_pattern_from_data] with [code skip-lint]FileAccess.get_file_as_bytes()[/code]. Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+		<method name="register_audio_resource">
+			<return type="int" />
+			<param index="0" name="pathOrUrl" type="String" />
+			<param index="1" name="useVolumeEnvelope" type="bool" default="true" />
+			<param index="2" name="loopEnabled" type="bool" default="false" />
+			<description>
+				Registers an audio file at a local filesystem path or [code]file://[/code] URL for use with [method CHHapticEvent.create_audio_custom]. Godot virtual paths ([code]res://[/code], [code]user://[/code]) are not resolved automatically; pass [code skip-lint]ProjectSettings.globalize_path()[/code] for [code]user://[/code] files, or use [method register_audio_resource_from_data] with [code skip-lint]FileAccess.get_file_as_bytes()[/code]. Returns a non-zero resource ID on success, or [code]0[/code] on failure (populating [member last_error]).
+			</description>
+		</method>
+		<method name="register_audio_resource_from_data">
+			<return type="int" />
+			<param index="0" name="data" type="PackedByteArray" />
+			<param index="1" name="fileExtension" type="String" default="&quot;wav&quot;" />
+			<param index="2" name="useVolumeEnvelope" type="bool" default="true" />
+			<param index="3" name="loopEnabled" type="bool" default="false" />
+			<description>
+				Writes audio bytes (for example, loaded from [code]res://[/code] via [code skip-lint]FileAccess.get_file_as_bytes()[/code]) to a managed temporary file with [param fileExtension] and registers it as a custom audio resource. The temporary file is automatically removed when unregistered (even if unregistration fails), on a haptic server reset, or when the engine is freed. Returns a non-zero resource ID on success, or [code]0[/code] on failure.
+			</description>
+		</method>
+		<method name="start">
+			<return type="bool" />
+			<description>
+				Synchronously starts the haptic engine. Returns [code]true[/code] on success, or [code]false[/code] on failure (populating [member last_error]).
+			</description>
+		</method>
+		<method name="start_async">
+			<return type="void" />
+			<param index="0" name="callback" type="Callable" default="Callable()" />
+			<description>
+				Asynchronously starts the haptic engine and invokes [param callback] on the main thread with [code]null[/code] on success or a [CHHapticError] on failure.
+			</description>
+		</method>
+		<method name="stop">
+			<return type="void" />
+			<param index="0" name="callback" type="Callable" default="Callable()" />
+			<description>
+				Asynchronously stops the haptic engine and invokes [param callback] on the main thread with [code]null[/code] on success or a [CHHapticError] on failure.
+			</description>
+		</method>
+		<method name="time_immediate" qualifiers="static">
+			<return type="float" />
+			<description>
+				Returns the constant representing immediate scheduling ([code skip-lint]CHHapticTimeImmediate[/code], equal to [code]0.0[/code]).
+			</description>
+		</method>
+		<method name="unregister_audio_resource">
+			<return type="bool" />
+			<param index="0" name="resourceId" type="int" />
+			<description>
+				Unregisters a previously registered custom audio resource ID. Returns [code]false[/code] and sets [member last_error] on failure.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="current_time" type="float" setter="" getter="get_current_time">
+			The engine's current absolute timestamp in seconds, used for scheduling future events.
+		</member>
+		<member name="is_auto_shutdown_enabled" type="bool" setter="set_is_auto_shutdown_enabled" getter="get_is_auto_shutdown_enabled">
+			When [code]true[/code], the engine automatically shuts down haptic hardware when idle to save power and restarts it on demand.
+		</member>
+		<member name="is_muted_for_audio" type="bool" setter="set_is_muted_for_audio" getter="get_is_muted_for_audio">
+			When [code]true[/code], mutes audio output from all players created by this engine.
+		</member>
+		<member name="is_muted_for_haptics" type="bool" setter="set_is_muted_for_haptics" getter="get_is_muted_for_haptics">
+			When [code]true[/code], mutes haptic output from all players created by this engine.
+		</member>
+		<member name="is_ready" type="bool" setter="" getter="get_is_ready">
+			[code]true[/code] if this wrapper currently holds an initialized native [code skip-lint]CHHapticEngine[/code]. Reading this property does not create an engine.
+		</member>
+		<member name="last_error" type="CHHapticError" setter="" getter="get_last_error">
+			The most recent error produced by an engine operation, or [code]null[/code] if the last operation succeeded.
+		</member>
+		<member name="plays_audio_only" type="bool" setter="set_plays_audio_only" getter="get_plays_audio_only">
+			When [code]true[/code], ignores haptic events and plays only audio events. Takes effect after stopping and restarting the engine.
+		</member>
+		<member name="plays_haptics_only" type="bool" setter="set_plays_haptics_only" getter="get_plays_haptics_only">
+			When [code]true[/code], ignores audio events and plays only haptic events. Takes effect after stopping and restarting the engine.
+		</member>
+	</members>
+	<signals>
+		<signal name="reset">
+			<description>
+				Emitted on the main thread when the haptic server resets unexpectedly. Reload custom audio resources, recreate pattern players, and restart the engine.
+			</description>
+		</signal>
+		<signal name="stopped">
+			<param index="0" name="reason" type="int" />
+			<description>
+				Emitted on the main thread when the engine stops due to an external event (such as an audio interruption or app suspension). [param reason] matches one of the [enum StoppedReason] constants. Not emitted when [method stop] is called directly.
+			</description>
+		</signal>
+	</signals>
+	<constants>
+		<constant name="AUDIO_SESSION_INTERRUPT" value="1" enum="StoppedReason">
+			The engine stopped because its audio session was interrupted.
+		</constant>
+		<constant name="APPLICATION_SUSPENDED" value="2" enum="StoppedReason">
+			The engine stopped because the application was suspended or moved to the background.
+		</constant>
+		<constant name="IDLE_TIMEOUT" value="3" enum="StoppedReason">
+			The engine stopped after an idle timeout (for example, under [member is_auto_shutdown_enabled]).
+		</constant>
+		<constant name="NOTIFY_WHEN_FINISHED" value="4" enum="StoppedReason">
+			The engine stopped because a [method notify_when_players_finished] request specified [constant STOP_ENGINE].
+		</constant>
+		<constant name="ENGINE_DESTROYED" value="5" enum="StoppedReason">
+			The engine stopped because the underlying engine instance was destroyed.
+		</constant>
+		<constant name="GAME_CONTROLLER_DISCONNECT" value="6" enum="StoppedReason">
+			The engine stopped because an associated game controller disconnected.
+		</constant>
+		<constant name="SYSTEM_ERROR" value="-1" enum="StoppedReason">
+			The engine stopped due to a system error.
+		</constant>
+		<constant name="STOP_ENGINE" value="1" enum="FinishedAction">
+			Stop the haptic engine once all active pattern players finish.
+		</constant>
+		<constant name="LEAVE_ENGINE_RUNNING" value="2" enum="FinishedAction">
+			Keep the haptic engine running after all active pattern players finish.
+		</constant>
+	</constants>
+</class>

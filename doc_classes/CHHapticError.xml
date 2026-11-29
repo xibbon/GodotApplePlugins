@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticError" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Represents an error returned by Apple's CoreHaptics framework.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticError[/code] and [code skip-lint]NSError[/code] values returned from CoreHaptics operations. Inspect [member code] against the [enum Code] constants and read [member message] for a localized description.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticerror]CHHapticError reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<members>
+		<member name="code" type="int" setter="set_code" getter="get_code" default="0">
+			The numeric error code. Matches one of the [enum Code] constants when [member domain] is [code]com.apple.CoreHaptics[/code]; preserves the original underlying error code for errors from other domains.
+		</member>
+		<member name="domain" type="String" setter="set_domain" getter="get_domain" default="&quot;&quot;">
+			The underlying Apple error domain (typically [code]com.apple.CoreHaptics[/code]).
+		</member>
+		<member name="message" type="String" setter="set_message" getter="get_message" default="&quot;&quot;">
+			A human-readable localized description of the error.
+		</member>
+	</members>
+	<constants>
+		<constant name="OK" value="0" enum="Code">
+			No error occurred.
+		</constant>
+		<constant name="ENGINE_NOT_RUNNING" value="-4805" enum="Code">
+			Pattern playback was requested while the [CHHapticEngine] was not running.
+		</constant>
+		<constant name="OPERATION_NOT_PERMITTED" value="-4806" enum="Code">
+			The requested operation cannot be performed in the current state.
+		</constant>
+		<constant name="ENGINE_START_TIMEOUT" value="-4808" enum="Code">
+			The haptic engine timed out while starting.
+		</constant>
+		<constant name="NOT_SUPPORTED" value="-4809" enum="Code">
+			The haptic engine is not supported by this hardware or platform.
+		</constant>
+		<constant name="SERVER_INIT_FAILED" value="-4810" enum="Code">
+			The haptic server failed to initialize.
+		</constant>
+		<constant name="SERVER_INTERRUPTED" value="-4811" enum="Code">
+			The connection to the haptic server was lost.
+		</constant>
+		<constant name="INVALID_PATTERN_PLAYER" value="-4812" enum="Code">
+			The pattern player is invalid due to a server error or uninitialized state.
+		</constant>
+		<constant name="INVALID_PATTERN_DATA" value="-4813" enum="Code">
+			The pattern data handed to the engine or pattern parser was invalid or corrupt.
+		</constant>
+		<constant name="INVALID_PATTERN_DICTIONARY" value="-4814" enum="Code">
+			The pattern dictionary handed to CoreHaptics was invalid or corrupt.
+		</constant>
+		<constant name="INVALID_AUDIO_SESSION" value="-4815" enum="Code">
+			The audio session used to initialize the engine was invalid.
+		</constant>
+		<constant name="INVALID_ENGINE_PARAMETER" value="-4816" enum="Code">
+			A configuration parameter used to initialize the engine was invalid.
+		</constant>
+		<constant name="INVALID_PARAMETER_TYPE" value="-4820" enum="Code">
+			A pattern dictionary or parameter array contained an unknown or invalid parameter type.
+		</constant>
+		<constant name="INVALID_EVENT_TYPE" value="-4821" enum="Code">
+			A pattern dictionary or event array contained an unknown or invalid event type.
+		</constant>
+		<constant name="INVALID_EVENT_TIME" value="-4822" enum="Code">
+			A pattern dictionary or event array contained an invalid event time.
+		</constant>
+		<constant name="INVALID_EVENT_DURATION" value="-4823" enum="Code">
+			A pattern dictionary or event array contained an invalid event duration.
+		</constant>
+		<constant name="INVALID_AUDIO_RESOURCE" value="-4824" enum="Code">
+			A pattern dictionary, event array, or engine call referenced an invalid audio resource.
+		</constant>
+		<constant name="RESOURCE_NOT_AVAILABLE" value="-4825" enum="Code">
+			The requested operation could not be completed due to a limit on available resources.
+		</constant>
+		<constant name="BAD_EVENT_ENTRY" value="-4830" enum="Code">
+			A pattern dictionary or event array contained an invalid event entry.
+		</constant>
+		<constant name="BAD_PARAMETER_ENTRY" value="-4831" enum="Code">
+			A pattern dictionary or event array contained an invalid parameter or parameter curve entry.
+		</constant>
+		<constant name="INVALID_TIME" value="-4840" enum="Code">
+			An invalid (for example, negative) time was passed to a method requiring a time interval.
+		</constant>
+		<constant name="FILE_NOT_FOUND" value="-4851" enum="Code">
+			An audio or haptic asset file could not be found.
+		</constant>
+		<constant name="INSUFFICIENT_POWER" value="-4897" enum="Code">
+			The operation failed due to device power restrictions.
+		</constant>
+		<constant name="UNKNOWN_ERROR" value="-4898" enum="Code">
+			An uncategorized CoreHaptics error occurred.
+		</constant>
+		<constant name="MEMORY_ERROR" value="-4899" enum="Code">
+			The operation failed due to insufficient memory.
+		</constant>
+	</constants>
+</class>

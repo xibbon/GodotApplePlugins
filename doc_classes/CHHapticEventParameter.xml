@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticEventParameter" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A parameter ID and initial value that configures a single haptic or audio event.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticEventParameter[/code]. Pass an array of [CHHapticEventParameter] instances to [method CHHapticEvent.create] or [method CHHapticEvent.create_audio_custom] to control intensity, sharpness, envelope timings, or audio properties.
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticeventparameter]CHHapticEventParameter reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticEventParameter" />
+			<param index="0" name="parameterId" type="int" />
+			<param index="1" name="value" type="float" />
+			<description>
+				Creates a new [CHHapticEventParameter] with the given [param parameterId] (see [enum ParameterID]) and [param value]. Returns [code]null[/code] if [param parameterId] is out of range.
+			</description>
+		</method>
+		<method name="parameter_id_string" qualifiers="static">
+			<return type="String" />
+			<param index="0" name="parameterId" type="int" />
+			<description>
+				Returns the Apple AHAP string key corresponding to [param parameterId] (see [enum ParameterID], for example [code]"HapticIntensity"[/code]), or an empty string if out of range.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="parameter_id" type="int" setter="set_parameter_id" getter="get_parameter_id" default="0">
+			The event parameter identifier (see [enum ParameterID]).
+		</member>
+		<member name="value" type="float" setter="set_value" getter="get_value" default="0.0">
+			The parameter value (typically [code]0.0[/code] to [code]1.0[/code], or [code]-1.0[/code] to [code]1.0[/code] for pitch and pan).
+		</member>
+	</members>
+	<constants>
+		<constant name="HAPTIC_INTENSITY" value="0" enum="ParameterID">
+			The perceived strength of a haptic event. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="HAPTIC_SHARPNESS" value="1" enum="ParameterID">
+			The crispness or frequency feel of a haptic event. Range: [code]0.0[/code] (dull/thuddy) to [code]1.0[/code] (crisp/sharp).
+		</constant>
+		<constant name="ATTACK_TIME" value="2" enum="ParameterID">
+			Envelope attack time adjuster for continuous events. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="DECAY_TIME" value="3" enum="ParameterID">
+			Envelope decay time adjuster for unsustained continuous events. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="RELEASE_TIME" value="4" enum="ParameterID">
+			Envelope release time adjuster for continuous events. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="SUSTAINED" value="5" enum="ParameterID">
+			Boolean ([code]1.0[/code] or [code]0.0[/code]) selecting whether a continuous event sustains for its full duration.
+		</constant>
+		<constant name="AUDIO_VOLUME" value="6" enum="ParameterID">
+			Volume of an audio event. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_PITCH" value="7" enum="ParameterID">
+			Pitch adjuster for an audio event. Range: [code]-1.0[/code] to [code]1.0[/code].
+		</constant>
+		<constant name="AUDIO_PAN" value="8" enum="ParameterID">
+			Stereo panning for an audio event. Range: [code]-1.0[/code] (left) to [code]1.0[/code] (right).
+		</constant>
+		<constant name="AUDIO_BRIGHTNESS" value="9" enum="ParameterID">
+			High-frequency content for an audio event. Range: [code]0.0[/code] to [code]1.0[/code].
+		</constant>
+	</constants>
+</class>

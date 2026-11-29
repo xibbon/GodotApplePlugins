@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="CHHapticPattern" inherits="RefCounted" api_type="extension" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A reusable composition of haptic events, dynamic parameters, parameter curves, or AHAP data.
+	</brief_description>
+	<description>
+		Wraps Apple's [code skip-lint]CHHapticPattern[/code]. Build patterns programmatically with [method create] or [method create_with_curves], or load Apple Haptic and Audio Pattern (AHAP) payloads from dictionaries, files, or byte buffers. Pass the resulting pattern to [method CHHapticEngine.create_player] or [method CHHapticEngine.create_advanced_player].
+		For AHAP files stored under Godot's [code]res://[/code] virtual filesystem, read them with [code skip-lint]FileAccess.get_file_as_bytes()[/code] and pass the bytes to [method create_from_data].
+		See Apple's [url=https://developer.apple.com/documentation/corehaptics/chhapticpattern]CHHapticPattern reference[/url].
+	</description>
+	<tutorials>
+		<link title="CoreHaptics Integration Guide">$DOCS_URL/corehaptics_corehapticsguide.html</link>
+	</tutorials>
+	<methods>
+		<method name="create" qualifiers="static">
+			<return type="CHHapticPattern" />
+			<param index="0" name="events" type="Array" />
+			<param index="1" name="parameters" type="Array" default="[]" />
+			<description>
+				Creates a [CHHapticPattern] from an array of [CHHapticEvent] instances and an optional array of [CHHapticDynamicParameter] instances. Returns [code]null[/code] if pattern construction fails.
+			</description>
+		</method>
+		<method name="create_from_data" qualifiers="static">
+			<return type="CHHapticPattern" />
+			<param index="0" name="data" type="PackedByteArray" />
+			<description>
+				Creates a [CHHapticPattern] by parsing UTF-8 AHAP JSON bytes (for example, loaded via [code skip-lint]FileAccess.get_file_as_bytes()[/code]). Returns [code]null[/code] if parsing or validation fails.
+			</description>
+		</method>
+		<method name="create_from_dictionary" qualifiers="static">
+			<return type="CHHapticPattern" />
+			<param index="0" name="patternDict" type="Dictionary" />
+			<description>
+				Creates a [CHHapticPattern] from an AHAP-structured [Dictionary]. Returns [code]null[/code] if the dictionary is invalid.
+			</description>
+		</method>
+		<method name="create_from_url" qualifiers="static">
+			<return type="CHHapticPattern" />
+			<param index="0" name="pathOrUrl" type="String" />
+			<description>
+				Creates a [CHHapticPattern] from a local filesystem path or [code]file://[/code] URL pointing to an [code].ahap[/code] file. Godot virtual paths ([code]res://[/code], [code]user://[/code]) are not resolved automatically; pass [code skip-lint]ProjectSettings.globalize_path()[/code] for [code]user://[/code] files, or read bytes with [code skip-lint]FileAccess.get_file_as_bytes()[/code] and use [method create_from_data]. Returns [code]null[/code] on failure.
+			</description>
+		</method>
+		<method name="create_with_curves" qualifiers="static">
+			<return type="CHHapticPattern" />
+			<param index="0" name="events" type="Array" />
+			<param index="1" name="parameterCurves" type="Array" />
+			<description>
+				Creates a [CHHapticPattern] from an array of [CHHapticEvent] instances modulated by an array of [CHHapticParameterCurve] instances. Returns [code]null[/code] if pattern construction fails.
+			</description>
+		</method>
+		<method name="export_data">
+			<return type="PackedByteArray" />
+			<description>
+				Exports the pattern as UTF-8 AHAP JSON bytes. Returns an empty [PackedByteArray] on failure (such as when the pattern references custom audio resource IDs or contains non-finite values like NaN or infinity) and populates [member last_error].
+			</description>
+		</method>
+		<method name="export_dictionary">
+			<return type="Dictionary" />
+			<description>
+				Exports the pattern as an AHAP-structured [Dictionary]. Returns an empty [Dictionary] on failure and populates [member last_error].
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="duration" type="float" setter="" getter="get_duration">
+			The total duration of the pattern in seconds.
+		</member>
+		<member name="is_ready" type="bool" setter="" getter="get_is_ready">
+			[code]true[/code] if this wrapper holds a valid native [code skip-lint]CHHapticPattern[/code].
+		</member>
+		<member name="last_error" type="CHHapticError" setter="" getter="get_last_error">
+			The most recent error produced by [method export_dictionary] or [method export_data], or [code]null[/code] on success.
+		</member>
+	</members>
+</class>
