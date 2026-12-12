@@ -242,16 +242,32 @@ public class StoreKitManager: RefCounted, @unchecked Sendable {
                 await MainActor.run {
                     _ = self.restore_completed.emit(StoreKitStatus.OK.rawValue, "")
                 }
-            } catch StoreKitError.userCancelled {
-                await MainActor.run {
-                    _ = self.restore_completed.emit(StoreKitStatus.USER_CANCELLED.rawValue, StoreKitError.userCancelled.localizedDescription)
-                }
             } catch {
+                let status: StoreKitStatus = Self.isUserCancellation(error) ? .USER_CANCELLED : .CANCELLED
                 await MainActor.run {
-                    _ = self.restore_completed.emit(StoreKitStatus.CANCELLED.rawValue, error.localizedDescription)
+                    _ = self.restore_completed.emit(status.rawValue, error.localizedDescription)
                 }
             }
         }
+    }
+
+    /// Returns true when the error means the user dismissed a StoreKit sheet.
+    /// Depending on the OS version, a cancel can arrive as
+    /// `StoreKitError.userCancelled`, as an `SKError.paymentCancelled`, or
+    /// wrapped inside `StoreKitError.systemError`.
+    static func isUserCancellation(_ error: any Error) -> Bool {
+        if let storeKitError = error as? StoreKitError {
+            switch storeKitError {
+            case .userCancelled:
+                return true
+            case .systemError(let underlying):
+                return isUserCancellation(underlying)
+            default:
+                return false
+            }
+        }
+        let nsError = error as NSError
+        return nsError.domain == SKErrorDomain && nsError.code == SKError.Code.paymentCancelled.rawValue
     }
 
     @Callable()
