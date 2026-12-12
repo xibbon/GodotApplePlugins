@@ -244,7 +244,7 @@ public class StoreKitManager: RefCounted, @unchecked Sendable {
                 }
             } catch StoreKitError.userCancelled {
                 await MainActor.run {
-                    _ = self.restore_completed.emit(StoreKitStatus.USER_CANCELLED.rawValue, error.localizedDescription)
+                    _ = self.restore_completed.emit(StoreKitStatus.USER_CANCELLED.rawValue, StoreKitError.userCancelled.localizedDescription)
                 }
             } catch {
                 await MainActor.run {
