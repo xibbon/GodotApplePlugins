@@ -248,7 +248,7 @@ public class StoreKitManager: RefCounted, @unchecked Sendable {
                 }
             } catch {
                 await MainActor.run {
-                    _ = self.restore_completed.emit(StoreKitStatus.UNKNOWN_STATUS.rawValue, error.localizedDescription)
+                    _ = self.restore_completed.emit(StoreKitStatus.CANCELLED.rawValue, error.localizedDescription)
                 }
             }
         }
