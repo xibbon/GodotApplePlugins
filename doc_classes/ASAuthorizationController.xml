@@ -39,21 +39,31 @@
 	<methods>
 		<method name="signin">
 			<return type="void" />
+			<param index="0" name="requestNonce" type="String" default="&quot;&quot;" />
 			<description>
 				Call this method to initiate the signin with Apple workflow with the default scopes ([code]email[/code], [code]full_name[/code]),
 				this will raise the signal [signal authorization_completed] upon success, or the [signal authorization_failed] on failure.
+				If [param requestNonce] is not empty, it is attached to the request as its nonce. If it is empty, the value of [member nonce] is used.
 			</description>
 		</method>
 		<method name="signin_with_scopes">
 			<return type="void" />
 			<param index="0" name="scopeStrings" type="Array" />
+			<param index="1" name="requestNonce" type="String" default="&quot;&quot;" />
 			<description>
 				Call this method to initiate the signin with Apple workflow with a specific set of scopes, currently they can be any of [code]email[/code]
 				                and [code]full_name[/code].  This will raise the event [signal authorization_completed] upon
 				                success, or the [signal authorization_failed] on failure.
+				If [param requestNonce] is not empty, it is attached to the request as its nonce. If it is empty, the value of [member nonce] is used.
 			</description>
 		</method>
 	</methods>
+	<members>
+		<member name="nonce" type="String" setter="set_nonce" getter="get_nonce" default="&quot;&quot;">
+			Optional nonce to attach to the next sign-in request. Apple accepts any string. Firebase Auth and other OpenID Connect backends expect the SHA-256 hash of a raw nonce that you keep, for example [code]raw_nonce.sha256_text()[/code]. Send the raw nonce to your backend together with [member ASAuthorizationAppleIDCredential.identity_token].
+			Use a new random nonce for each request. The value is cleared after each call to [method signin] or [method signin_with_scopes], so the same nonce is never sent twice.
+		</member>
+	</members>
 	<signals>
 		<signal name="authorization_completed">
 			<param index="0" name="credential" type="RefCounted" />

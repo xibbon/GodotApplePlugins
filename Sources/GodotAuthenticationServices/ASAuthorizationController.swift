@@ -26,7 +26,9 @@ class ASAuthorizationController: RefCounted, @unchecked Sendable {
     var controller: AuthenticationServices.ASAuthorizationController?
     var proxy: Proxy?
 
-    /// Optional SHA-256 hex nonce attached to `ASAuthorizationAppleIDRequest.nonce`.
+    /// Optional nonce attached to `ASAuthorizationAppleIDRequest.nonce` on the next sign-in.
+    /// Apple accepts any string; Firebase Auth and other OIDC backends expect the SHA-256 hash of a raw nonce.
+    /// The value is cleared after each sign-in request, so a nonce is never sent twice.
     @Export
     var nonce: String = ""
 
@@ -64,13 +66,21 @@ class ASAuthorizationController: RefCounted, @unchecked Sendable {
     // The more specific version of it
     @Callable
     func signin_with_scopes(scopeStrings: VariantArray, requestNonce: String = "") {
-        _perform_signin(requestedScopes: _parse_scopes(scopeStrings), requestNonce: requestNonce.isEmpty ? nonce : requestNonce)
+        _perform_signin(requestedScopes: _parse_scopes(scopeStrings), requestNonce: _take_nonce(requestNonce))
     }
 
     // Just a general purpose easy-to-use version
     @Callable
     func signin(requestNonce: String = "") {
-        _perform_signin(requestedScopes: [.fullName, .email], requestNonce: requestNonce.isEmpty ? nonce : requestNonce)
+        _perform_signin(requestedScopes: [.fullName, .email], requestNonce: _take_nonce(requestNonce))
+    }
+
+    /// Returns the nonce for this request (the argument wins over the `nonce` property)
+    /// and clears the property, so that a later sign-in does not reuse it.
+    private func _take_nonce(_ requestNonce: String) -> String {
+        let result = requestNonce.isEmpty ? nonce : requestNonce
+        nonce = ""
+        return result
     }
 
     private func _parse_scopes(_ scopeStrings: VariantArray) -> [ASAuthorization.Scope] {
