@@ -26,6 +26,10 @@ class ASAuthorizationController: RefCounted, @unchecked Sendable {
     var controller: AuthenticationServices.ASAuthorizationController?
     var proxy: Proxy?
 
+    /// Optional SHA-256 hex nonce attached to `ASAuthorizationAppleIDRequest.nonce`.
+    @Export
+    var nonce: String = ""
+
     // maybe need to make this conform to ASAuthorizationControllerPresentationContextProviding
     // but I should add support for the DisplayServer's UIViewController extraction
     class Proxy: NSObject, ASAuthorizationControllerDelegate {
@@ -59,7 +63,17 @@ class ASAuthorizationController: RefCounted, @unchecked Sendable {
 
     // The more specific version of it
     @Callable
-    func signin_with_scopes(scopeStrings: VariantArray) {
+    func signin_with_scopes(scopeStrings: VariantArray, requestNonce: String = "") {
+        _perform_signin(requestedScopes: _parse_scopes(scopeStrings), requestNonce: requestNonce.isEmpty ? nonce : requestNonce)
+    }
+
+    // Just a general purpose easy-to-use version
+    @Callable
+    func signin(requestNonce: String = "") {
+        _perform_signin(requestedScopes: [.fullName, .email], requestNonce: requestNonce.isEmpty ? nonce : requestNonce)
+    }
+
+    private func _parse_scopes(_ scopeStrings: VariantArray) -> [ASAuthorization.Scope] {
         var requestedScopes: [ASAuthorization.Scope] = []
         for vscope in scopeStrings {
             guard let scope = String(vscope) else { continue }
@@ -69,46 +83,28 @@ class ASAuthorizationController: RefCounted, @unchecked Sendable {
                 requestedScopes.append(.fullName)
             }
         }
+        return requestedScopes
+    }
 
+    private func _perform_signin(requestedScopes: [ASAuthorization.Scope], requestNonce: String) {
         MainActor.assumeIsolated {
             let provider = ASAuthorizationAppleIDProvider()
             let request = provider.createRequest()
-            
             request.requestedScopes = requestedScopes
-            
+            if !requestNonce.isEmpty {
+                request.nonce = requestNonce
+            }
+
             let controller = AuthenticationServices.ASAuthorizationController(authorizationRequests: [request])
             self.controller = controller
-            
+
             let proxy = Proxy(self)
             self.proxy = proxy
-            
+
             controller.delegate = proxy
 
             // Since most folks would use Godot, we might not need this
             // controller.presentationContextProvider = proxy
-
-            controller.performRequests()
-        }
-    }
-
-    // Just a general purpose easy-to-use version
-    @Callable
-    func signin() {
-        MainActor.assumeIsolated {
-            let appleIDProvider = ASAuthorizationAppleIDProvider()
-            let request = appleIDProvider.createRequest()
-            request.requestedScopes = [.fullName, .email]
-
-            let controller = AuthenticationServices.ASAuthorizationController(authorizationRequests: [request])
-            self.controller = controller
-            
-            let proxy = Proxy(self)
-            self.proxy = proxy
-            
-            controller.delegate = proxy
-
-            // Since most folks would use Godot, we might not need this
-            //controller.presentationContextProvider = proxy
 
             controller.performRequests()
         }
