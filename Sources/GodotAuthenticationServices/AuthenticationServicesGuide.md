@@ -62,6 +62,14 @@ func _on_sign_in_button_pressed():
     # Request full name and email
     auth_controller.signin_with_scopes(["full_name", "email"])
 
+    # Or attach a SHA-256 hashed nonce (required by Firebase Auth / OIDC backends)
+    # Use a new random raw_nonce for each request; the nonce property is cleared after each sign-in.
+    # auth_controller.nonce = raw_nonce.sha256_text()
+    # auth_controller.signin()
+    # Or pass it directly:
+    # auth_controller.signin(raw_nonce.sha256_text())
+    # auth_controller.signin_with_scopes(["full_name", "email"], raw_nonce.sha256_text())
+
 func _on_authorization_completed(credential):
     if credential is ASAuthorizationAppleIDCredential:
         print("User ID: ", credential.user)
