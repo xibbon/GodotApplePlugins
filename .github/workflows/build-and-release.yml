@@ -558,6 +558,15 @@ jobs:
             cmp --silent LICENSE "$addon_dir/LICENSE"
           done
 
+          # Godot exports every JSON file it finds under res://, so the Swift .abi.json files
+          # inside the frameworks (11 MB each, 15 copies for the runtime alone) end up in the
+          # .pck of every exported game. Nothing below bin/ is a Godot resource: the
+          # .gdextension files refer to the binaries by path, so hide it from the resource scan.
+          for bin_dir in dist/addons/*/bin; do
+            test -d "$bin_dir"
+            touch "$bin_dir/.gdignore"
+          done
+
           ditto -c -k --sequesterRsrc --keepParent dist "$PACKAGE_NAME"
           echo "PACKAGE_NAME=$PACKAGE_NAME" >> "$GITHUB_ENV"
 
