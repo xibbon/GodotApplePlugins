@@ -227,8 +227,9 @@ public class StoreKitManager: RefCounted, @unchecked Sendable {
                     }
                 }
             } catch {
+                let status: StoreKitStatus = Self.isUserCancellation(error) ? .USER_CANCELLED : .CANCELLED
                 await MainActor.run {
-                    _ = self.purchase_completed.emit(nil, StoreKitStatus.CANCELLED.rawValue, error.localizedDescription)
+                    _ = self.purchase_completed.emit(nil, status.rawValue, error.localizedDescription)
                 }
             }
         }
