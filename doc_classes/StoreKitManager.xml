@@ -149,7 +149,7 @@
 			The product identifier is invalid.
 		</constant>
 		<constant name="CANCELLED" value="2" enum="StoreKitStatus">
-			The operation was cancelled.
+			The operation failed with an error other than a user cancellation, such as a network or configuration error. If the signal has an error message, it contains the details. See also [constant USER_CANCELLED].
 		</constant>
 		<constant name="UNVERIFIED_TRANSACTION" value="3" enum="StoreKitStatus">
 			The transaction could not be verified.
